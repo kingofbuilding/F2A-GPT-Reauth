@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>协议重登站</title>
+<title>F2A-GPT-Reauth · 协议重登 / CDP 重登</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -189,7 +189,7 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1 id="site-title">协议重登站</h1>
+      <h1 id="site-title">F2A-GPT-Reauth</h1>
       <p>粘贴 <code style="font-family:var(--mono)">邮箱----密码----2fa</code>，选「协议重登」或「CDP 重登」，直接产出可用的面板文件。</p>
     </div>
     <div class="chips">
@@ -518,7 +518,7 @@
   function boot() {
     api("/api/config").then(function (cfg) {
       state.config = cfg;
-      $("site-title").textContent = cfg.site_title || "协议重登站";
+      $("site-title").textContent = cfg.site_title || "F2A-GPT-Reauth";
       $("drv").textContent = cfg.driver;
       $("proxy").textContent = cfg.proxy_configured ? "已配置" : "直连";
       $("dot-svc").className = "dot ok";
