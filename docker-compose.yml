@@ -1,0 +1,21 @@
+services:
+  reauth:
+    build: .
+    image: reauth-web:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      REAUTH_DATA_DIR: /data
+      REAUTH_CONCURRENCY: "2"
+      REAUTH_MIN_INTERVAL_SECONDS: "3"
+    # 只绑本机，对外一律走反代（Caddy / Nginx）
+    ports:
+      - "127.0.0.1:8899:8899"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
