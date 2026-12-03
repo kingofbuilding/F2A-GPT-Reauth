@@ -1,5 +1,6 @@
 # 启动器：读 .env -> 起 uvicorn。用法：
-#   .\run.ps1                 # 按 .env（默认 protocol 驱动）
+#   .\run.ps1                 # 按 .env（默认协议重登）
+#   .\run.ps1 -Driver cdp     # CDP 重登
 #   .\run.ps1 -Driver mock    # 离线演示
 #   .\run.ps1 -Driver browser -Port 8899
 param(
